@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الكيمياء التعليمية</title>
+
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, Tahoma, sans-serif;
+      direction:rtl;
+      color:#ffffff;
+      overflow-x:hidden;
+      background:linear-gradient(-45deg,#0f172a,#1d4ed8,#0f766e,#7c3aed,#0f172a);
+      background-size:400% 400%;
+      animation:bgMove 14s ease infinite;
+    }
+
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .molecule{
+      position:fixed;
+      bottom:-60px;
+      width:16px;
+      height:16px;
+      border-radius:50%;
+      opacity:.55;
+      z-index:1;
+      animation:floatUp linear infinite;
+    }
+
+    .m1{left:5%; background:#38bdf8; animation-duration:8s;}
+    .m2{left:15%; background:#22c55e; animation-duration:11s;}
+    .m3{left:28%; background:#f472b6; animation-duration:9s;}
+    .m4{left:40%; background:#fde047; animation-duration:13s;}
+    .m5{left:55%; background:#a78bfa; animation-duration:10s;}
+    .m6{left:68%; background:#fb7185; animation-duration:12s;}
+    .m7{left:80%; background:#2dd4bf; animation-duration:9s;}
+    .m8{left:92%; background:#60a5fa; animation-duration:14s;}
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) scale(.7);
+        opacity:0;
+      }
+      15%{
+        opacity:.6;
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.4);
+        opacity:0;
+      }
+    }
+
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(15,23,42,.72);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.12);
+      box-shadow:0 10px 25px rgba(0,0,0,.18);
+    }
+
+    .nav-inner{
+      max-width:1100px;
+      margin:auto;
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      font-size:20px;
+      font-weight:bold;
+      color:#67e8f9;
+      text-shadow:0 0 12px rgba(103,232,249,.35);
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#e2e8f0;
+      padding:10px 14px;
+      border-radius:12px;
+      font-size:15px;
+      background:rgba(255,255,255,.05);
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      background:linear-gradient(45deg,#22c55e,#38bdf8,#8b5cf6);
+      color:white;
+      transform:translateY(-2px);
+    }
+
+    .periodic-btn{
+      font-size:18px;
+      font-weight:bold;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    header{
+      text-align:center;
+      padding:48px 20px 36px;
+      background:linear-gradient(90deg,rgba(56,189,248,.95),rgba(99,102,241,.95));
+      box-shadow:0 8px 25px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+
+    header::before,
+    header::after{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+      animation:floatCircle 7s ease-in-out infinite;
+    }
+
+    header::before{
+      top:-40px;
+      right:8%;
+    }
+
+    header::after{
+      bottom:-50px;
+      left:8%;
+      animation-delay:2s;
+    }
+
+    @keyframes floatCircle{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(16px);}
+    }
+
+    header h1{
+      font-size:38px;
+      margin-bottom:12px;
+      position:relative;
+      z-index:2;
+      animation:titleGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    header p{
+      font-size:19px;
+      line-height:1.9;
+      color:#eff6ff;
+      position:relative;
+      z-index:2;
+    }
+
+    @keyframes titleGlow{
+      from{ text-shadow:0 0 10px #67e8f9; }
+      to{ text-shadow:0 0 25px #c4b5fd; }
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      padding:30px 15px 50px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.16);
+      border-radius:24px;
+      padding:28px 22px;
+      text-align:center;
+      margin-bottom:26px;
+      box-shadow:0 12px 30px rgba(0,0,0,.18);
+      animation:fadeUp 1s ease;
+    }
+
+    .hero h2{
+      color:#fde68a;
+      font-size:30px;
+      margin-bottom:14px;
+    }
+
+    .hero p{
+      font-size:20px;
+      line-height:2;
+      color:#f8fafc;
+    }
+
+    .hero-buttons{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .hero-buttons a{
+      text-decoration:none;
+      color:white;
+      padding:13px 20px;
+      border-radius:14px;
+      font-weight:bold;
+      background:linear-gradient(45deg,#22c55e,#38bdf8,#8b5cf6);
+      background-size:200% 200%;
+      animation:buttonMove 4s ease infinite;
+      transition:.3s;
+      box-shadow:0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .hero-buttons a:hover{
+      transform:scale(1.05);
+    }
+
+    .section-title{
+      font-size:28px;
+      color:#67e8f9;
+      margin:22px 0 18px;
+      text-align:center;
+      text-shadow:0 0 12px rgba(103,232,249,.24);
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-bottom:26px;
+    }
+
+    .feature{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:20px;
+      padding:22px;
+      text-align:center;
+      transition:.35s;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      position:relative;
+      overflow:hidden;
+      animation:fadeUp 1.1s ease;
+    }
+
+    .feature::before{
+      content:"";
+      position:absolute;
+      top:-70%;
+      left:-60%;
+      width:120%;
+      height:120%;
+      background:radial-gradient(circle, rgba(255,255,255,.15), transparent 60%);
+      animation:shine 6s linear infinite;
+    }
+
+    @keyframes shine{
+      0%{transform:translateX(-30%) rotate(20deg);}
+      100%{transform:translateX(80%) rotate(20deg);}
+    }
+
+    .feature:hover{
+      transform:translateY(-8px) scale(1.02);
+      background:rgba(255,255,255,0.12);
+    }
+
+    .feature h3{
+      position:relative;
+      z-index:2;
+      color:#67e8f9;
+      margin-bottom:10px;
+      font-size:22px;
+    }
+
+    .feature p{
+      position:relative;
+      z-index:2;
+      color:#e2e8f0;
+      line-height:1.8;
+      font-size:16px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:rgba(15,23,42,0.78);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+      transition:.35s;
+      position:relative;
+      overflow:hidden;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 14px 32px rgba(34,211,238,.2);
+    }
+
+    .card h2{
+      color:#67e8f9;
+      font-size:25px;
+      margin-bottom:12px;
+    }
+
+    .law{
+      background:rgba(255,255,255,0.08);
+      color:#fde68a;
+      border-radius:16px;
+      padding:14px;
+      line-height:1.9;
+      font-size:17px;
+      margin-bottom:16px;
+      font-weight:bold;
+    }
+
+    .small-note{
+      color:#e2e8f0;
+      line-height:1.9;
+      font-size:15px;
+      margin-bottom:12px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      margin:8px 0;
+      border:none;
+      border-radius:14px;
+      font-size:17px;
+      outline:none;
+      background:#f8fafc;
+      color:#0f172a;
+    }
+
+    button{
+      margin-top:10px;
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      font-size:18px;
+      font-weight:bold;
+      color:white;
+      cursor:pointer;
+      background:linear-gradient(45deg,#22c55e,#38bdf8,#8b5cf6);
+      background-size:200% 200%;
+      animation:buttonMove 4s ease infinite;
+      transition:.3s;
+    }
+
+    button:hover{
+      transform:scale(1.04);
+    }
+
+    @keyframes buttonMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .result{
+      margin-top:14px;
+      min-height:28px;
+      color:#86efac;
+      font-size:20px;
+      font-weight:bold;
+      line-height:1.8;
+    }
+
+    .steps{
+      margin-top:14px;
+      background:rgba(255,255,255,.06);
+      border-radius:16px;
+      padding:14px;
+      line-height:2;
+      color:#f8fafc;
+      font-size:15px;
+    }
+
+    .periodic-card{
+      background:rgba(15,23,42,0.78);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 12px 26px rgba(0,0,0,.18);
+      animation:fadeUp 1.2s ease;
+    }
+
+    .periodic{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .element{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:18px;
+      padding:18px 10px;
+      text-align:center;
+      cursor:pointer;
+      transition:.3s;
+      box-shadow:0 6px 16px rgba(0,0,0,.16);
+    }
+
+    .element:hover{
+      transform:translateY(-6px) scale(1.03);
+      background:linear-gradient(135deg,rgba(56,189,248,.35),rgba(139,92,246,.35));
+    }
+
+    .symbol{
+      font-size:28px;
+      font-weight:bold;
+      color:#fde68a;
+    }
+
+    .number{
+      font-size:14px;
+      color:#cbd5e1;
+      margin-top:6px;
+    }
+
+    .element-info{
+      margin-top:16px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:18px;
+      min-height:70px;
+      line-height:2;
+      color:#f8fafc;
+      font-size:17px;
+    }
+
+    .quiz-question{
+      margin-bottom:16px;
+      background:rgba(255,255,255,.06);
+      border-radius:16px;
+      padding:14px;
+      line-height:2;
+    }
+
+    .quiz-question p{
+      margin-bottom:8px;
+      color:#fde68a;
+      font-weight:bold;
+    }
+
+    .quiz-question label{
+      display:block;
+      margin:6px 0;
+      color:#f8fafc;
+    }
+
+    footer{
+      text-align:center;
+      padding:24px 18px;
+      margin-top:30px;
+      background:rgba(2,6,23,0.88);
+      border-top:1px solid rgba(255,255,255,.10);
+      line-height:2;
+      font-size:18px;
+    }
+
+    footer h3{
+      color:#67e8f9;
+      margin-bottom:8px;
+      font-size:24px;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media (max-width:780px){
+      .nav-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      header h1{
+        font-size:28px;
+      }
+
+      header p{
+        font-size:16px;
+      }
+
+      .hero h2{
+        font-size:24px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .section-title{
+        font-size:22px;
+      }
+
+      .card h2{
+        font-size:22px;
+      }
+
+      .nav-links a{
+        font-size:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="molecule m1"></div>
+  <div class="molecule m2"></div>
+  <div class="molecule m3"></div>
+  <div class="molecule m4"></div>
+  <div class="molecule m5"></div>
+  <div class="molecule m6"></div>
+  <div class="molecule m7"></div>
+  <div class="molecule m8"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">⚗️ منصة الكيمياء التعليمية</div>
+      <div class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#features">المميزات</a>
+        <a href="#calculators">الحاسبات</a>
+        <a href="#molar-auto">الكتلة المولية</a>
+        <a href="#periodic" class="periodic-btn">⚛️ الجدول الدوري</a>
+        <a href="#quiz">الاختبار</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <h1>منصة الكيمياء التعليمية</h1>
+    <p>🔬 موقع تفاعلي لحسابات الكيمياء وتبسيط المفاهيم للطلاب</p>
+  </header>
+
+  <div class="container">
+
+    <section class="hero">
+      <h2>مرحبًا بكم في موقع الكيمياء</h2>
+      <p>
+        هذه المنصة تساعد الطلاب على فهم الحسابات الكيميائية بطريقة سهلة،
+        وتحتوي على حاسبات جاهزة، وكتلة مولية تلقائية، وجدول دوري أكبر، واختبار تفاعلي.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#molar-auto">احسب الكتلة المولية</a>
+        <a href="#periodic">افتح الجدول الدوري ⚛️</a>
+        <a href="#quiz">ابدأ الاختبار</a>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="features">مميزات الموقع</h2>
+    <section class="features">
+      <div class="feature">
+        <h3>🧮 حاسبات الكيمياء</h3>
+        <p>كتلة إلى مول، مول إلى مول، وكتلة إلى كتلة بطريقة واضحة.</p>
+      </div>
+
+      <div class="feature">
+        <h3>🧪 مثل الكتاب</h3>
+        <p>القوانين مكتوبة بأسلوب قريب من طريقة الكتاب المدرسي.</p>
+      </div>
+
+      <div class="feature">
+        <h3>⚛️ كتلة مولية تلقائية</h3>
+        <p>الطالب يكتب الصيغة الكيميائية فقط والموقع يحسب مباشرة.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="calculators">حاسبات الكيمياء</h2>
+    <section class="grid">
+
+      <div class="card">
+        <h2>1) حساب الكتلة إلى مول</h2>
+        <div class="law">عدد المولات = الكتلة ÷ الكتلة المولية</div>
+
+        <input id="mass" type="number" step="any" placeholder="أدخل الكتلة بالجرام g">
+        <input id="molarMass" type="number" step="any" placeholder="أدخل الكتلة المولية g/mol">
+
+        <button onclick="massToMol()">احسب الآن</button>
+        <div class="result" id="result1"></div>
+      </div>
+
+      <div class="card">
+        <h2>2) حساب مول إلى مول</h2>
+        <div class="law">مول المطلوب = مول المعطى × معامل المطلوب ÷ معامل المعطى</div>
+
+        <input id="givenMol" type="number" step="any" placeholder="مولات المعطى">
+        <input id="givenCoef" type="number" step="any" placeholder="معامل المعطى">
+        <input id="requiredCoef" type="number" step="any" placeholder="معامل المطلوب">
+
+        <button onclick="molToMol()">احسب الآن</button>
+        <div class="result" id="result2"></div>
+
+        <div class="steps">
+          مثال: إذا كان مول المعطى = 6<br>
+          ومعامل المعطى = 2<br>
+          ومعامل المطلوب = 4<br>
+          فإن: 6 × 4 ÷ 2 = 12 مول
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3) حساب كتلة إلى كتلة</h2>
+        <div class="law">كتلة المطلوب = (كتلة المعطى ÷ الكتلة المولية للمعطى) × معامل المطلوب ÷ معامل المعطى × الكتلة المولية للمطلوب</div>
+
+        <input id="massGiven" type="number" step="any" placeholder="كتلة المعطى g">
+        <input id="molarGiven" type="number" step="any" placeholder="الكتلة المولية للمعطى">
+        <input id="coefGiven" type="number" step="any" placeholder="معامل المعطى">
+        <input id="coefRequired" type="number" step="any" placeholder="معامل المطلوب">
+        <input id="molarRequired" type="number" step="any" placeholder="الكتلة المولية للمطلوب">
+
+        <button onclick="massToMass()">احسب الآن</button>
+        <div class="result" id="result3"></div>
+      </div>
+
+    </section>
+
+    <h2 class="section-title" id="molar-auto">حساب الكتلة المولية تلقائيًا</h2>
+    <section class="card">
+      <h2>4) الكتلة المولية من الصيغة الكيميائية</h2>
+      <div class="law">اكتب الصيغة فقط مثل: H2O أو CO2 أو NaCl أو H2SO4 أو Ca(OH)2</div>
+
+      <p class="small-note">
+        يكتب الطالب الصيغة الكيميائية، والموقع يحسب الكتلة المولية تلقائيًا.
+      </p>
+
+      <input id="formulaInput" type="text" placeholder="اكتب الصيغة الكيميائية هنا">
+      <button onclick="calculateFormulaMass()">احسب الكتلة المولية</button>
+
+      <div class="result" id="result4"></div>
+
+      <div class="steps">
+        أمثلة صحيحة:<br>
+        H2O - CO2 - NaCl - NH3 - H2SO4 - Ca(OH)2
+      </div>
+    </section>
+
+    <h2 class="section-title" id="periodic">الجدول الدوري</h2>
+    <section class="periodic-card">
+      <p class="small-note">
+        اضغط على أي عنصر لعرض الاسم، الرمز، العدد الذري، والكتلة الذرية.
+      </p>
+
+      <div class="periodic">
+
+        <div class="element" onclick="showElement('الهيدروجين','H','1','1.008','المجموعة 1 - الدورة 1')">
+          <div class="symbol">H</div>
+          <div class="number">1</div>
+        </div>
+
+        <div class="element" onclick="showElement('الهيليوم','He','2','4.0026','المجموعة 8 - الدورة 1')">
+          <div class="symbol">He</div>
+          <div class="number">2</div>
+        </div>
+
+        <div class="element" onclick="showElement('الليثيوم','Li','3','6.94','المجموعة 1 - الدورة 2')">
+          <div class="symbol">Li</div>
+          <div class="number">3</div>
+        </div>
+
+        <div class="element" onclick="showElement('البيريليوم','Be','4','9.0122','المجموعة 2 - الدورة 2')">
+          <div class="symbol">Be</div>
+          <div class="number">4</div>
+        </div>
+
+        <div class="element" onclick="showElement('البورون','B','5','10.81','المجموعة 3 - الدورة 2')">
+          <div class="symbol">B</div>
+          <div class="number">5</div>
+        </div>
+
+        <div class="element" onclick="showElement('الكربون','C','6','12.01','المجموعة 4 - الدورة 2')">
+          <div class="symbol">C</div>
+          <div class="number">6</div>
+        </div>
+
+        <div class="element" onclick="showElement('النيتروجين','N','7','14.01','المجموعة 5 - الدورة 2')">
+          <div class="symbol">N</div>
+          <div class="number">7</div>
+        </div>
+
+        <div class="element" onclick="showElement('الأكسجين','O','8','16.00','المجموعة 6 - الدورة 2')">
+          <div class="symbol">O</div>
+          <div class="number">8</div>
+        </div>
+
+        <div class="element" onclick="showElement('الفلور','F','9','19.00','المجموعة 7 - الدورة 2')">
+          <div class="symbol">F</div>
+          <div class="number">9</div>
+        </div>
+
+        <div class="element" onclick="showElement('النيون','Ne','10','20.18','المجموعة 8 - الدورة 2')">
+          <div class="symbol">Ne</div>
+          <div class="number">10</div>
+        </div>
+
+        <div class="element" onclick="showElement('الصوديوم','Na','11','22.99','المجموعة 1 - الدورة 3')">
+          <div class="symbol">Na</div>
+          <div class="number">11</div>
+        </div>
+
+        <div class="element" onclick="showElement('المغنيسيوم','Mg','12','24.31','المجموعة 2 - الدورة 3')">
+          <div class="symbol">Mg</div>
+          <div class="number">12</div>
+        </div>
+
+        <div class="element" onclick="showElement('الألمنيوم','Al','13','26.98','المجموعة 3 - الدورة 3')">
+          <div class="symbol">Al</div>
+          <div class="number">13</div>
+        </div>
+
+        <div class="element" onclick="showElement('السليكون','Si','14','28.09','المجموعة 4 - الدورة 3')">
+          <div class="symbol">Si</div>
+          <div class="number">14</div>
+        </div>
+
+        <div class="element" onclick="showElement('الفوسفور','P','15','30.97','المجموعة 5 - الدورة 3')">
+          <div class="symbol">P</div>
+          <div class="number">15</div>
+        </div>
+
+        <div class="element" onclick="showElement('الكبريت','S','16','32.06','المجموعة 6 - الدورة 3')">
+          <div class="symbol">S</div>
+          <div class="number">16</div>
+        </div>
+
+        <div class="element" onclick="showElement('الكلور','Cl','17','35.45','المجموعة 7 - الدورة 3')">
+          <div class="symbol">Cl</div>
+          <div class="number">17</div>
+        </div>
+
+        <div class="element" onclick="showElement('الأرجون','Ar','18','39.95','المجموعة 8 - الدورة 3')">
+          <div class="symbol">Ar</div>
+          <div class="number">18</div>
+        </div>
+
+        <div class="element" onclick="showElement('البوتاسيوم','K','19','39.10','المجموعة 1 - الدورة 4')">
+          <div class="symbol">K</div>
+          <div class="number">19</div>
+        </div>
+
+        <div class="element" onclick="showElement('الكالسيوم','Ca','20','40.08','المجموعة 2 - الدورة 4')">
+          <div class="symbol">Ca</div>
+          <div class="number">20</div>
+        </div>
+
+        <div class="element" onclick="showElement('الغاليوم','Ga','31','69.72','المجموعة 3 - الدورة 4')">
+          <div class="symbol">Ga</div>
+          <div class="number">31</div>
+        </div>
+
+        <div class="element" onclick="showElement('الجرمانيوم','Ge','32','72.63','المجموعة 4 - الدورة 4')">
+          <div class="symbol">Ge</div>
+          <div class="number">32</div>
+        </div>
+
+        <div class="element" onclick="showElement('الزرنيخ','As','33','74.92','المجموعة 5 - الدورة 4')">
+          <div class="symbol">As</div>
+          <div class="number">33</div>
+        </div>
+
+        <div class="element" onclick="showElement('السيلينيوم','Se','34','78.97','المجموعة 6 - الدورة 4')">
+          <div class="symbol">Se</div>
+          <div class="number">34</div>
+        </div>
+
+        <div class="element" onclick="showElement('البروم','Br','35','79.90','المجموعة 7 - الدورة 4')">
+          <div class="symbol">Br</div>
+          <div class="number">35</div>
+        </div>
+
+        <div class="element" onclick="showElement('الكريبتون','Kr','36','83.80','المجموعة 8 - الدورة 4')">
+          <div class="symbol">Kr</div>
+          <div class="number">36</div>
+        </div>
+
+        <div class="element" onclick="showElement('الحديد','Fe','26','55.85','عنصر انتقالي - الدورة 4')">
+          <div class="symbol">Fe</div>
+          <div class="number">26</div>
+        </div>
+
+        <div class="element" onclick="showElement('النيكل','Ni','28','58.69','عنصر انتقالي - الدورة 4')">
+          <div class="symbol">Ni</div>
+          <div class="number">28</div>
+        </div>
+
+        <div class="element" onclick="showElement('النحاس','Cu','29','63.55','عنصر انتقالي - الدورة 4')">
+          <div class="symbol">Cu</div>
+          <div class="number">29</div>
+        </div>
+
+        <div class="element" onclick="showElement('الخارصين','Zn','30','65.38','عنصر انتقالي - الدورة 4')">
+          <div class="symbol">Zn</div>
+          <div class="number">30</div>
+        </div>
+
+        <div class="element" onclick="showElement('الفضة','Ag','47','107.87','عنصر انتقالي - الدورة 5')">
+          <div class="symbol">Ag</div>
+          <div class="number">47</div>
+        </div>
+
+        <div class="element" onclick="showElement('الرصاص','Pb','82','207.2','فلز بعد انتقالي - الدورة 6')">
+          <div class="symbol">Pb</div>
+          <div class="number">82</div>
+        </div>
+
+      </div>
+
+      <div class="element-info" id="elementInfo">
+        اضغط على أي عنصر لعرض معلوماته هنا.
+      </div>
+    </section>
+
+    <h2 class="section-title" id="quiz">اختبار كيمياء تفاعلي</h2>
+    <section class="card">
+      <h2>5) اختبار سريع</h2>
+      <div class="law">اختاري الإجابة الصحيحة ثم اضغطي على زر تصحيح الاختبار</div>
+
+      <div class="quiz-question">
+        <p>1) ما العدد الذري للعنصر؟</p>
+        <label><input type="radio" name="q1" value="a"> عدد البروتونات في النواة</label>
+        <label><input type="radio" name="q1" value="b"> عدد النيوترونات فقط</label>
+        <label><input type="radio" name="q1" value="c"> عدد مستويات الطاقة</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>2) ما الكتلة المولية التقريبية للماء H2O؟</p>
+        <label><input type="radio" name="q2" value="a"> 16 g/mol</label>
+        <label><input type="radio" name="q2" value="b"> 18 g/mol</label>
+        <label><input type="radio" name="q2" value="c"> 20 g/mol</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>3) إذا كانت الكتلة 36 g والكتلة المولية 18 g/mol، فإن عدد المولات يساوي:</p>
+        <label><input type="radio" name="q3" value="a"> 1 مول</label>
+        <label><input type="radio" name="q3" value="b"> 2 مول</label>
+        <label><input type="radio" name="q3" value="c"> 3 مول</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>4) في التحويل من مول إلى مول نستخدم:</p>
+        <label><input type="radio" name="q4" value="a"> الكتلة الذرية</label>
+        <label><input type="radio" name="q4" value="b"> معاملات المعادلة الكيميائية</label>
+        <label><input type="radio" name="q4" value="c"> عدد الإلكترونات</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>5) أي من التالي عنصر كيميائي؟</p>
+        <label><input type="radio" name="q5" value="a"> Na</label>
+        <label><input type="radio" name="q5" value="b"> H2O</label>
+        <label><input type="radio" name="q5" value="c"> CO2</label>
+      </div>
+
+      <button onclick="checkQuiz()">تصحيح الاختبار</button>
+      <div class="result" id="quizResult"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <h3>منصة الكيمياء التعليمية</h3>
+    <p>إعداد المعلمة <b>سهى فريد العوران</b></p>
+    <p>مدرسة خديجة بنت خويلد الثانوية المختلطة</p>
+  </footer>
+
+  <script>
+    function formatNumber(num){
+      if(!isFinite(num)) return "";
+      return parseFloat(num.toFixed(4));
+    }
+
+    function massToMol(){
+      let mass = parseFloat(document.getElementById("mass").value);
+      let molarMass = parseFloat(document.getElementById("molarMass").value);
+
+      if(isNaN(mass) || isNaN(molarMass) || molarMass === 0){
+        document.getElementById("result1").innerHTML = "يرجى إدخال قيم صحيحة.";
+        return;
+      }
+
+      let result = mass / molarMass;
+      document.getElementById("result1").innerHTML = "عدد المولات = " + formatNumber(result) + " مول";
+    }
+
+    function molToMol(){
+      let givenMol = parseFloat(document.getElementById("givenMol").value);
+      let givenCoef = parseFloat(document.getElementById("givenCoef").value);
+      let requiredCoef = parseFloat(document.getElementById("requiredCoef").value);
+
+      if(isNaN(givenMol) || isNaN(givenCoef) || isNaN(requiredCoef) || givenCoef === 0){
+        document.getElementById("result2").innerHTML = "يرجى إدخال قيم صحيحة.";
+        return;
+      }
+
+      let result = givenMol * requiredCoef / givenCoef;
+      document.getElementById("result2").innerHTML = "مول المطلوب = " + formatNumber(result) + " مول";
+    }
+
+    function massToMass(){
+      let mass = parseFloat(document.getElementById("massGiven").value);
+      let molarGiven = parseFloat(document.getElementById("molarGiven").value);
+      let coefGiven = parseFloat(document.getElementById("coefGiven").value);
+      let coefRequired = parseFloat(document.getElementById("coefRequired").value);
+      let molarRequired = parseFloat(document.getElementById("molarRequired").value);
+
+      if(
+        isNaN(mass) || isNaN(molarGiven) || isNaN(coefGiven) ||
+        isNaN(coefRequired) || isNaN(molarRequired) ||
+        molarGiven === 0 || coefGiven === 0
+      ){
+        document.getElementById("result3").innerHTML = "يرجى إدخال قيم صحيحة.";
+        return;
+      }
+
+      let moles = mass / molarGiven;
+      let molRequired = moles * coefRequired / coefGiven;
+      let result = molRequired * molarRequired;
+
+      document.getElementById("result3").innerHTML = "كتلة المطلوب = " + formatNumber(result) + " g";
+    }
+
+    const atomicMasses = {
+      H: 1.008,
+      He: 4.0026,
+      Li: 6.94,
+      Be: 9.0122,
+      B: 10.81,
+      C: 12.01,
+      N: 14.01,
+      O: 16.00,
+      F: 19.00,
+      Ne: 20.18,
+      Na: 22.99,
+      Mg: 24.31,
+      Al: 26.98,
+      Si: 28.09,
+      P: 30.97,
+      S: 32.06,
+      Cl: 35.45,
+      Ar: 39.95,
+      K: 39.10,
+      Ca: 40.08,
+      Fe: 55.85,
+      Ni: 58.69,
+      Cu: 63.55,
+      Zn: 65.38,
+      Ag: 107.87,
+      Pb: 207.2,
+      Ga: 69.72,
+      Ge: 72.63,
+      As: 74.92,
+      Se: 78.97,
+      Br: 79.90,
+      Kr: 83.80
+    };
+
+    function parseFormula(formula){
+      let i = 0;
+
+      function parseGroup(){
+        let total = 0;
+
+        while(i < formula.length){
+          let ch = formula[i];
+
+          if(ch === '('){
+            i++;
+            let innerMass = parseGroup();
+            let count = parseNumber();
+            total += innerMass * count;
+          }else if(ch === ')'){
+            i++;
+            return total;
+          }else if(/[A-Z]/.test(ch)){
+            let symbol = formula[i];
+            i++;
+
+            while(i < formula.length && /[a-z]/.test(formula[i])){
+              symbol += formula[i];
+              i++;
+            }
+
+            if(!(symbol in atomicMasses)){
+              throw new Error("العنصر " + symbol + " غير موجود في القائمة.");
+            }
+
+            let count = parseNumber();
+            total += atomicMasses[symbol] * count;
+          }else{
+            throw new Error("صيغة غير صحيحة.");
+          }
+        }
+
+        return total;
+      }
+
+      function parseNumber(){
+        let num = "";
+        while(i < formula.length && /[0-9]/.test(formula[i])){
+          num += formula[i];
+          i++;
+        }
+        return num === "" ? 1 : parseInt(num, 10);
+      }
+
+      return parseGroup();
+    }
+
+    function calculateFormulaMass(){
+      let formula = document.getElementById("formulaInput").value.trim();
+
+      if(formula === ""){
+        document.getElementById("result4").innerHTML = "يرجى كتابة الصيغة الكيميائية.";
+        return;
+      }
+
+      try{
+        let result = parseFormula(formula);
+        document.getElementById("result4").innerHTML =
+          "الكتلة المولية لـ " + formula + " = " + formatNumber(result) + " g/mol";
+      }catch(error){
+        document.getElementById("result4").innerHTML = error.message;
+      }
+    }
+
+    function showElement(name, symbol, number, mass, use){
+      document.getElementById("elementInfo").innerHTML =
+        "العنصر: " + name + "<br>" +
+        "الرمز: " + symbol + "<br>" +
+        "العدد الذري: " + number + "<br>" +
+        "الكتلة الذرية: " + mass + "<br>" +
+        "معلومة: " + use;
+    }
+
+    function checkQuiz(){
+      let score = 0;
+
+      let q1 = document.querySelector('input[name="q1"]:checked');
+      let q2 = document.querySelector('input[name="q2"]:checked');
+      let q3 = document.querySelector('input[name="q3"]:checked');
+      let q4 = document.querySelector('input[name="q4"]:checked');
+      let q5 = document.querySelector('input[name="q5"]:checked');
+
+      if(q1 && q1.value === "a") score++;
+      if(q2 && q2.value === "b") score++;
+      if(q3 && q3.value === "b") score++;
+      if(q4 && q4.value === "b") score++;
+      if(q5 && q5.value === "a") score++;
+
+      let message = "درجتك = " + score + " / 5";
+
+      if(score === 5){
+        message += "<br>ممتاز جدًا 🌟";
+      }else if(score >= 3){
+        message += "<br>جيد جدًا 👏";
+      }else{
+        message += "<br>تحتاج إلى مراجعة أكثر 📘";
+      }
+
+      document.getElementById("quizResult").innerHTML = message;
+    }
+  </script>
+
+</body>
+                                  </html>
